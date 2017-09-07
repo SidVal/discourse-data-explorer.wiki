@@ -39,3 +39,14 @@ USUARIO (con el enlace al usuario) y TOTAL (con el total de temas que ha creado)
 Quiero agregar más columnas:
 
 * Además del TOTAL; TOTAL ABIERTOS; TOTAL SOLUCIONADOS; TOTAL CERRADOS
+
+```
+temas AS ( SELECT t.id
+                --, c.id,
+                , t.user_id AS user,
+                t.closed AS cerrados,
+                t.archived AS archivados,
+                t.category_id AS categoria
+                FROM topics t, categories c
+                WHERE t.id = c.topic_id)
+```
